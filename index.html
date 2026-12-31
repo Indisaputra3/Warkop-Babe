@@ -75,13 +75,31 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .menu-thumb {
+            width: 46px;
+            height: 46px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid var(--border-color);
         }
 
         .menu-details {
             display: flex;
             flex-direction: column;
             gap: 2px;
+            min-width: 0;
         }
 
         .menu-name {
@@ -104,6 +122,7 @@
             border-radius: 8px;
             padding: 4px 8px;
             border: 1px solid var(--border-color);
+            flex-shrink: 0;
         }
 
         .btn-qty {
@@ -186,24 +205,24 @@
         
         <div class="section-title">🍳 Makanan & Camilan</div>
         <div class="menu-grid">
-            <div class="menu-card" data-name="Nasi Goreng" data-price="17000"><div class="menu-details"><span class="menu-name">Nasi Goreng</span><span class="menu-price">Rp 17.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
+            <div class="menu-card" data-name="Nasi Goreng" data-price="17000"><div class="menu-left"><img src="img/nasi-goreng.jpg" alt="Nasi Goreng" class="menu-thumb" loading="lazy" onerror="this.style.display='none'"><div class="menu-details"><span class="menu-name">Nasi Goreng</span><span class="menu-price">Rp 17.000</span></div></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Omelette" data-price="17000"><div class="menu-details"><span class="menu-name">Omelette</span><span class="menu-price">Rp 17.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
-            <div class="menu-card" data-name="Mie Bakso" data-price="15000"><div class="menu-details"><span class="menu-name">Mie Bakso</span><span class="menu-price">Rp 15.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
-            <div class="menu-card" data-name="Mie Nyemek" data-price="15000"><div class="menu-details"><span class="menu-name">Mie Nyemek</span><span class="menu-price">Rp 15.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
+            <div class="menu-card" data-name="Mie Bakso" data-price="15000"><div class="menu-left"><img src="img/mie-bakso.jpg" alt="Mie Bakso" class="menu-thumb" loading="lazy" onerror="this.style.display='none'"><div class="menu-details"><span class="menu-name">Mie Bakso</span><span class="menu-price">Rp 15.000</span></div></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
+            <div class="menu-card" data-name="Mie Nyemek" data-price="15000"><div class="menu-left"><img src="img/mie-nyemek.jpg" alt="Mie Nyemek" class="menu-thumb" loading="lazy" onerror="this.style.display='none'"><div class="menu-details"><span class="menu-name">Mie Nyemek</span><span class="menu-price">Rp 15.000</span></div></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Nasi Magelang" data-price="17000"><div class="menu-details"><span class="menu-name">Nasi Magelang</span><span class="menu-price">Rp 17.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Nasi Telur Sosis Sambal Bawang" data-price="13000"><div class="menu-details"><span class="menu-name">Nasi Telur Sosis Sambal Bawang</span><span class="menu-price">Rp 13.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Nasi Telur Sambal Bawang" data-price="10000"><div class="menu-details"><span class="menu-name">Nasi Telur Sambal Bawang</span><span class="menu-price">Rp 10.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
-            <div class="menu-card" data-name="Roti Bakar" data-price="10000"><div class="menu-details"><span class="menu-name">Roti Bakar</span><span class="menu-price">Rp 10.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
+            <div class="menu-card" data-name="Roti Bakar" data-price="10000"><div class="menu-left"><img src="img/roti-bakar.jpg" alt="Roti Bakar" class="menu-thumb" loading="lazy" onerror="this.style.display='none'"><div class="menu-details"><span class="menu-name">Roti Bakar</span><span class="menu-price">Rp 10.000</span></div></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Nugget" data-price="10000"><div class="menu-details"><span class="menu-name">Nugget</span><span class="menu-price">Rp 10.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
-            <div class="menu-card" data-name="Kentang Goreng" data-price="15000"><div class="menu-details"><span class="menu-name">Kentang Goreng</span><span class="menu-price">Rp 15.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
+            <div class="menu-card" data-name="Kentang Goreng" data-price="15000"><div class="menu-left"><img src="img/kentang-goreng.jpg" alt="Kentang Goreng" class="menu-thumb" loading="lazy" onerror="this.style.display='none'"><div class="menu-details"><span class="menu-name">Kentang Goreng</span><span class="menu-price">Rp 15.000</span></div></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Kentang Sosis" data-price="20000"><div class="menu-details"><span class="menu-name">Kentang Sosis</span><span class="menu-price">Rp 20.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Nasi Putih" data-price="5000"><div class="menu-details"><span class="menu-name">Nasi Putih</span><span class="menu-price">Rp 5.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
         </div>
 
         <div class="section-title">🍜 Indomie Series</div>
         <div class="menu-grid">
-            <div class="menu-card" data-name="Indomie Goreng" data-price="8000"><div class="menu-details"><span class="menu-name">Indomie Goreng</span><span class="menu-price">Rp 8.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
-            <div class="menu-card" data-name="Indomie Aceh" data-price="8000"><div class="menu-details"><span class="menu-name">Indomie Aceh</span><span class="menu-price">Rp 8.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
+            <div class="menu-card" data-name="Indomie Goreng" data-price="8000"><div class="menu-left"><img src="img/indomie-goreng.jpg" alt="Indomie Goreng" class="menu-thumb" loading="lazy" onerror="this.style.display='none'"><div class="menu-details"><span class="menu-name">Indomie Goreng</span><span class="menu-price">Rp 8.000</span></div></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
+            <div class="menu-card" data-name="Indomie Aceh" data-price="8000"><div class="menu-left"><img src="img/indomie-aceh.jpg" alt="Indomie Aceh" class="menu-thumb" loading="lazy" onerror="this.style.display='none'"><div class="menu-details"><span class="menu-name">Indomie Aceh</span><span class="menu-price">Rp 8.000</span></div></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Indomie Hype Geprek" data-price="8000"><div class="menu-details"><span class="menu-name">Indomie Hype Geprek</span><span class="menu-price">Rp 8.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Indomie Soto" data-price="8000"><div class="menu-details"><span class="menu-name">Indomie Soto</span><span class="menu-price">Rp 8.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Indomie Ayam Bawang" data-price="8000"><div class="menu-details"><span class="menu-name">Indomie Ayam Bawang</span><span class="menu-price">Rp 8.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
@@ -309,7 +328,7 @@
             <div class="menu-card" data-name="Extra Joss" data-price="5000"><div class="menu-details"><span class="menu-name">Extra Joss</span><span class="menu-price">Rp 5.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Extra Jozz + Susu" data-price="8000"><div class="menu-details"><span class="menu-name">Extra Jozz + Susu</span><span class="menu-price">Rp 8.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Teh Manis" data-price="5000"><div class="menu-details"><span class="menu-name">Teh Manis</span><span class="menu-price">Rp 5.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
-            <div class="menu-card" data-name="Teh Tawar" data-price="3000"><div class="menu-details"><span class="menu-name">Es Teh Tawar</span><span class="menu-price">Rp 3.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
+            <div class="menu-card" data-name="Es Teh Tawar" data-price="3000"><div class="menu-details"><span class="menu-name">Es Teh Tawar</span><span class="menu-price">Rp 3.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
         </div>
 
     </div>
