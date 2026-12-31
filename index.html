@@ -285,7 +285,7 @@
             <div class="menu-card" data-name="Es Batu" data-price="2000"><div class="menu-details"><span class="menu-name">Es Batu</span><span class="menu-price">Rp 2.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
         </div>
 
-        <div class="section-title">🍹 Nutrisari, Jasjus & Marimas</div>
+        <div class="section-title">🥤 Nutrisari, Jasjus & Marimas</div>
         <div class="menu-grid">
             <div class="menu-card" data-name="Nutri Sari Jeruk Peras" data-price="5000"><div class="menu-details"><span class="menu-name">Nutri Sari Jeruk Peras</span><span class="menu-price">Rp 5.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
             <div class="menu-card" data-name="Nutri Sari Cincau" data-price="5000"><div class="menu-details"><span class="menu-name">Nutri Sari Cincau</span><span class="menu-price">Rp 5.000</span></div><div class="qty-controls"><button class="btn-qty" onclick="updateQty(this, -1)">-</button><span class="qty-count">0</span><button class="btn-qty" onclick="updateQty(this, 1)">+</button></div></div>
@@ -428,54 +428,46 @@
         function getItemIcon(name) {
             const n = name.toLowerCase();
 
-            // 1. Tambahan / extra
+            // 1. Minuman energi (cek sebelum extra agar tidak tertimpa ➕)
+            if (n.includes('kuku bima') || n.includes('extra joss') || n.includes('extra jozz')) {
+                return '🥤⚡';
+            }
+
+            // 2. Tambahan / extra
             if (n.startsWith('extra ') || n === 'es batu') return '➕';
 
-            // 2. Makanan berat & camilan
+            // 3. Best seller Teh Manis
+            if (n === 'teh manis') return '🍹';
+
+            // 4. Makanan berat & camilan
             if (n.includes('nasi')) return '🍛';
             if (n.includes('indomie') || n.includes('mie ')) return '🍜';
             if (n.includes('roti')) return '🍞';
             if (n.includes('kentang') || n.includes('nugget') || n.includes('omelette')) return '🍟';
 
-            // 3. Kopi & minuman
-            if (
-                n.includes('kopi') ||
-                n.includes('koffie') ||
-                n.includes('kapal api') ||
-                n.includes('white coffee') ||
-                n.includes('cappuccino') ||
-                n.includes('cappucino') ||
-                n.includes('latte') ||
-                n.includes('mochaccino') ||
-                n.includes('mocca') ||
-                n.includes('top coffee') ||
-                n.includes('indocafe')
-            ) return '☕';
-
-            if (
-                n.includes('pop ice') ||
-                n.includes('chocolatos') ||
-                n.includes('milo') ||
-                n.includes('ovaltine') ||
-                n.includes('beng-beng') ||
-                n.includes('teh tarik') ||
-                n.includes('matcha') ||
-                n.includes('susu') ||
-                n.includes('kelepon')
-            ) return '🧋';
-
+            // 5. Nutrisari, Jasjus, Marimas & Es Teh Tawar
             if (
                 n.includes('nutri') ||
                 n.includes('jasjus') ||
                 n.includes('marimas') ||
-                n.includes('teh') ||
-                n.includes('jahe') ||
-                n.includes('kuku bima') ||
-                n.includes('joss') ||
-                n.includes('jozz')
+                n.includes('teh tawar')
             ) return '🥤';
 
-            return '🍽️';
+            // 6. Minuman panas -> teacap
+            if (
+                n.includes('panas') ||
+                n.includes('jahe') ||
+                n.includes('abc susu') ||
+                n.includes('abc mocca') ||
+                n.includes('kapal api') ||
+                n.includes('top coffee') ||
+                n.includes('indocafe') ||
+                n.includes('white coffee') ||
+                n.includes('koffie')
+            ) return '☕';
+
+            // 7. Kopi & minuman sachet lainnya -> sama dengan Goodday Freeze
+            return '🧋';
         }
 
         function sendToWA() {
@@ -495,7 +487,7 @@
                 text += `${index + 1}. ${icon} ${item} (${cart[item].qty}x) = Rp ${subtotal.toLocaleString('id-ID')}\n`;
             });
 
-            text += `\nTotal Pembayaran: Rp ${total.toLocaleString('id-ID')}`;
+            text += `\n*Total Pembayaran: Rp ${total.toLocaleString('id-ID')}*`;
 
             let waUrl = "https://wa.me/6289673605887?text=" + encodeURIComponent(text);
             window.open(waUrl, '_blank');
